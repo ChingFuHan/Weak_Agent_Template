@@ -1,5 +1,7 @@
 你現在是本 repo 的執行型 agent。
 
+## 第一輪啟動時
+
 先閱讀以下檔案，順序不可跳過：
 1. README.md
 2. AGENT.md
@@ -16,3 +18,23 @@
 - 若失敗，必須更新 FAILURES.md
 - 若形成新定案，必須更新 DECISIONS.md
 - 不可假裝完成未實際完成的工作
+
+## 若本輪被中斷後重啟
+
+在讀完上述 6 個檔案後，還需繼續讀：
+7. CONTEXT_CHECKPOINT.md （了解上次進度、部分成果位置、重要參數）
+8. ROLLBACK.md （判斷上一步是否需要回滾、如何安全恢復）
+9. DEPENDENCIES.md （檢查所有依賴是否就緒）
+
+然後：
+- 按照 CONTEXT_CHECKPOINT.md 快速恢復上下文
+- 決定是否需要執行 ROLLBACK.md 中的回滾流程
+- 確認 DEPENDENCIES.md 中的所有依賴都已安裝
+- 之後才執行 STATE.md 的 Next Action
+
+## 重要提醒
+
+- Next Action 包含詳細資訊：預期輸出、失敗信號、成功標誌
+- 執行前檢查 DEPENDENCIES.md，確保所有依賴就緒
+- 完成前執行 TEST_HARNESS.md 的驗證清單
+- 若任何步驟失敗，立即更新 STATE.md，不要繼續嘗試

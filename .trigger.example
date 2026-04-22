@@ -1,14 +1,58 @@
+## Supervisor 循環流程（支援中斷恢復）
+
+### 首次啟動
 1. supervisor 啟動 CLI agent
 2. prompt 要求它先讀：
-   README.md
-   AGENT.md
-   CURRENT_TASK.md
-   STATE.md
-   DECISIONS.md
+   - README.md
+   - AGENT.md
+   - DECISIONS.md
+   - CURRENT_TASK.md
+   - STATE.md
+   - FINAL_RULES.md
 3. agent 只做 STATE.md 的 Next Action
 4. agent 完成後必須更新 STATE.md
 5. supervisor 檢查：
    - STATE.md 是否已更新
    - CURRENT_TASK.md 是否完成
-6. 若未完成，重新啟動下一輪
-7. 若 blocked，停止並回報
+6. 若未完成，進入「重啟流程」
+7. 若完成，檢查 outputs/final/ 並驗證交付物
+
+### 若工作被中斷（Interrupted）
+1. Agent 停止執行
+2. Agent 更新 STATE.md 與 CONTEXT_CHECKPOINT.md
+3. Supervisor 記錄中斷時間點
+4. 等待人類或自動觸發
+
+### 重啟流程（支援恢復上下文）
+1. supervisor 啟動新一輪 CLI agent
+2. prompt 要求它先讀：
+   - README.md
+   - AGENT.md
+   - DECISIONS.md
+   - CURRENT_TASK.md
+   - STATE.md
+   - FINAL_RULES.md
+3. **新增**：prompt 要求讀：
+   - CONTEXT_CHECKPOINT.md （快速恢復）
+   - ROLLBACK.md （安全恢復）
+   - DEPENDENCIES.md （前置檢查）
+4. agent 根據 CONTEXT_CHECKPOINT.md 恢復上下文
+5. agent 決定是否執行 ROLLBACK.md 中的回滾
+6. agent 檢查 DEPENDENCIES.md 確保依賴就緒
+7. agent 執行 STATE.md 的 Next Action
+8. 返回步驟 4（完成檢查）
+
+### 狀態轉移
+```
+[首次啟動] 
+  ↓
+[執行 Next Action]
+  ↓
+[完成 / 中斷 / 失敗]
+  ↓
+[更新 STATE.md 與相關檔案]
+  ↓
+[若完成] → [驗證交付物] → [結束]
+[若中斷] → [等待重啟] → [重啟流程]
+[若失敗] → [檢查 FAILURES.md] → [可能重試或 block]
+```

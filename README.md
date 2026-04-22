@@ -31,6 +31,12 @@ Long-task friendly agent workspace
 5. STATE.md
 6. FINAL_RULES.md
 
+## Required Reading on Re-activation (中斷恢復)
+若本輪被中斷後重啟，還需額外閱讀：
+7. CONTEXT_CHECKPOINT.md （快速了解上次進度）
+8. ROLLBACK.md （判斷是否需要回滾）
+9. DEPENDENCIES.md （確認依賴是否就緒）
+
 ## Main Working Directories
 - `src/`：主要程式碼
 - `scripts/`：可執行腳本
@@ -38,6 +44,15 @@ Long-task friendly agent workspace
 - `outputs/interim/`：中間輸出
 - `outputs/final/`：最終輸出
 - `logs/`：執行記錄
+- `rollback_backup_*/`：回滾備份（自動生成）
+
+## Core State & Documentation Files
+- `STATE.md`：目前狀態與下一步（最重要）
+- `CURRENT_TASK.md`：本輪唯一任務
+- `CONTEXT_CHECKPOINT.md`：中斷恢復上下文
+- `DEPENDENCIES.md`：依賴檢查清單
+- `TEST_HARNESS.md`：交付前驗證步驟
+- `ROLLBACK.md`：失敗回滾方案
 
 ## Rules of Engagement
 - 先理解目前任務，再動手

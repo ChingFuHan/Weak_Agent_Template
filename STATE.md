@@ -25,11 +25,19 @@ cli-agent
 - `python scripts/run_x.py` 缺少設定檔
 - `config.yaml` 路徑不一致
 
-## Next Action
-檢查 `configs/` 中是否存在對應設定檔，若存在則執行最小可行測試
+## Next Action (Detailed)
+**執行**: 檢查 `configs/` 中是否存在對應設定檔  
+**位置**: `configs/` 資料夾  
+**具體指令**: `ls -la configs/` 或 `Get-ChildItem configs/`  
+**預期輸出**: 列出所有設定檔名稱  
+**失敗信號**: 資料夾不存在、或檔案列表為空  
+**成功標誌**: 至少找到一個 `.yaml` 或 `.json` 檔案  
+**下一步 (if success)**: 檢查找到的設定檔內容與 CURRENT_TASK.md 是否相符  
+**下一步 (if failure)**: 寫入 Blocker，不可自行發明設定內容  
+**估計耗時**: < 1 分鐘  
 
 ## Fallback Next Action
-若設定檔不存在，建立 blocker 記錄，停止擴張，不可自行發明設定內容
+若設定檔不存在，建立 blocker 記錄，停止擴張，不可自行發明設定內容，改為等候人類補充 config mapping
 
 ## Blockers
 - 缺少明確 config file mapping
@@ -42,9 +50,13 @@ cli-agent
 - outputs/interim/file_scan.txt
 - outputs/interim/entrypoints.txt
 
+## Context Checkpoint
+若本輪被中斷，重啟時讀 CONTEXT_CHECKPOINT.md 可快速恢復進度。
+詳見 CONTEXT_CHECKPOINT.md
+
 ## Required Human Attention
 - 是否提供 config mapping
 - 是否允許建立預設 config 樣板
 
 ## Last Updated
-2026-04-23 00:00:00 +08:00
+2026-04-23 01:30:00 +08:00

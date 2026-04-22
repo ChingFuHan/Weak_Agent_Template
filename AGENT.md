@@ -21,8 +21,10 @@
 4. 閱讀 CURRENT_TASK.md
 5. 閱讀 STATE.md
 6. 閱讀 FINAL_RULES.md
-7. 確認唯一 `Next Action`
-8. 只執行當前 `Next Action`
+7. 若非首次執行，閱讀 CONTEXT_CHECKPOINT.md （快速恢復上下文）
+8. 若有依賴需求，檢查 DEPENDENCIES.md
+9. 確認唯一 `Next Action` 的所有詳細欄位（Detailed Next Action）
+10. 只執行當前 `Next Action`
 
 ## Core Principles
 1. 一次只做一個主任務
@@ -55,6 +57,17 @@
 - 任務超出本輪 scope
 - 已完成當前 Next Action
 - 發現會影響既有決策的重大新事實
+- 執行時間超過預估 3 倍以上
+- 發現缺少依賴（檢查 DEPENDENCIES.md）
+
+## Mid-Round Interruption Protocol
+若在執行中被中斷或需要暫停：
+1. 立即停止執行
+2. 更新 STATE.md 的所有欄位（特別是 Completed/Failed/In Progress）
+3. 若有部分成果，寫入 CONTEXT_CHECKPOINT.md
+4. 列出可安全回滾的步驟（參考 ROLLBACK.md）
+5. 設定新的 Fallback Next Action
+6. 不要嘗試恢復 — 等待下一輪重啟時讀 CONTEXT_CHECKPOINT.md
 
 ## Mandatory State Update Format
 每次工作後，必須更新 STATE.md 中以下欄位：

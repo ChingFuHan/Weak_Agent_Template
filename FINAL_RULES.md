@@ -47,3 +47,11 @@
 - 不可把最終檔案散落在各子資料夾
 - 不可用模糊命名掩蓋內容
 - 不可不更新 STATE.md 就宣稱完成
+
+## Pre-Delivery Verification
+交付前必須執行 TEST_HARNESS.md 中的所有驗證步驟：
+- [ ] 所有檔案是否存在
+- [ ] 所有檔案格式是否合法
+- [ ] 所有檔案內容是否符合預期
+- [ ] manifest.txt 是否完整列出所有交付物
+- [ ] final_report.md 是否包含所有必要欄位
