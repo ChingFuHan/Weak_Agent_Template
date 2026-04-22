@@ -1,0 +1,14 @@
+1. supervisor 啟動 CLI agent
+2. prompt 要求它先讀：
+   README.md
+   AGENT.md
+   CURRENT_TASK.md
+   STATE.md
+   DECISIONS.md
+3. agent 只做 STATE.md 的 Next Action
+4. agent 完成後必須更新 STATE.md
+5. supervisor 檢查：
+   - STATE.md 是否已更新
+   - CURRENT_TASK.md 是否完成
+6. 若未完成，重新啟動下一輪
+7. 若 blocked，停止並回報

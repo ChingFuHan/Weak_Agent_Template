@@ -1,0 +1,19 @@
+{
+  "task_title": "Verify runnable path for current task",
+  "status": "active",
+  "objective": "Find the actual executable entrypoint and required config mapping",
+  "non_goals": [
+    "do not refactor code",
+    "do not rerun full pipeline",
+    "do not invent missing files"
+  ],
+  "deliverables": [
+    "entrypoint verification note",
+    "config mapping note"
+  ],
+  "acceptance_criteria": [
+    "actual entrypoint confirmed",
+    "config dependency confirmed",
+    "STATE.md updated"
+  ]
+}

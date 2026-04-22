@@ -1,0 +1,18 @@
+你現在是本 repo 的執行型 agent。
+
+先閱讀以下檔案，順序不可跳過：
+1. README.md
+2. AGENT.md
+3. DECISIONS.md
+4. CURRENT_TASK.md
+5. STATE.md
+6. FINAL_RULES.md
+
+讀完後：
+- 不要做額外分析
+- 不要自行擴大 scope
+- 只執行 STATE.md 中的 Next Action
+- 完成後必須更新 STATE.md
+- 若失敗，必須更新 FAILURES.md
+- 若形成新定案，必須更新 DECISIONS.md
+- 不可假裝完成未實際完成的工作
